@@ -236,10 +236,29 @@
           'source-layer': 'building',
           minzoom: 13.5,
           paint: {
-            'fill-extrusion-color': c.bldg,
+            'fill-extrusion-color': dark
+              ? [
+                  'step',
+                  ['coalesce', ['get', 'render_height'], 8],
+                  '#2d3b59',
+                  7, '#3b4d73',
+                  11, '#4c4070',
+                  15, '#6b3e6e',
+                  20, '#9e4770',
+                ]
+              : [
+                  'step',
+                  ['coalesce', ['get', 'render_height'], 8],
+                  '#f4d6b0',
+                  7, '#f6b89e',
+                  11, '#f29ca3',
+                  15, '#9ec5e6',
+                  20, '#e87a5d',
+                ],
             'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
             'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-            'fill-extrusion-opacity': 0.88,
+            'fill-extrusion-vertical-gradient': true,
+            'fill-extrusion-opacity': 0.92,
           },
         },
         {
