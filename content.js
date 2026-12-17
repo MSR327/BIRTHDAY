@@ -165,7 +165,7 @@ window.GAME = {
     heading: 'Happy birthday, Chikku 🎂',
     letter: [   // one string = one text box. Keep each short (2–3 sentences).
       'Happy Bday, Chikku! 🎂♥',
-      'Even after a crazy placement marathon and sprinting for your flight, happiest bday buddi — wishing you a very good next year ahead ♥',
+      'Even after a crazy placement marathon and sprinting for your flight, happiest bday buddi, wishing you a very good next year ahead ♥',
     ],
     signoff: 'Yours, Srishu ♥',
     boxInstruction: 'Now go open the box. The code is:',
