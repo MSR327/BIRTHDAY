@@ -1,43 +1,67 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Himani!</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f7a8c8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>♥</title>
+  <link rel="preload" href="assets/fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <section class="abstract-section">
-    <div class="content">
-        <h2>Happy birthday Mochan</h2>
-        <p>
-          It has been a year since we last met, and time has passed so quickly that I didn't even realize it. When I made this last time, I thought I would make a new one but ended up editing the existing one. i quiet messed up a. lot in the new one so i had to use this as standby. </p>
-        <p class="presenter">sreeshu loves u a lot (<_>)</_></p>
+  <div class="console">
+    <div class="bezel">
+      <div class="bezel-top"><span class="led"></span><span id="bezel-label">PLAYER 1 ♥</span></div>
+      <div class="screen-wrap" id="screen-wrap"><canvas id="game" aria-label="Game screen"></canvas></div>
     </div>
 
-</section>
-<div class="img-box" data-mouse-down-at="0" data-prev-percentage="0">
-  <img class="image" src='img3.jpeg' draggable="false" alt="">
-  <img class="image" src='img6.jpeg' draggable="false" alt="">
-  <img class="image" src='img4.jpeg' draggable="false" alt="">
-  <img class="image" src='img1.jpeg' draggable="false" alt="">
-  <img class="image" src='img2.jpeg' draggable="false" alt="">
-  <img class="image" src='img5.jpeg' draggable="false" alt="">
-  <img class="image" src='img7.jpeg' draggable="false" alt="">
-</div>
-<section>
-  <section class="countdown-timer">
-    
-    <p id="countdown">Countdown to the Big Day!</p>
-  </section>
+    <div class="brand" id="brand">♥ JUST FOR YOU ♥</div>
 
-  <footer>
-    <p> I hope that your day is filled with presents, love, hugs and kisses.Cheers to another fantastic year! i ennded up making this shitty page again :(</p>
-    <p>images animation isnt working lmfao i shouldnt have written that shit piece of js :/ </p>
-    <p>forgive me ,mu</p>
-  </footer>
+    <div class="controls">
+      <div class="dpad" id="dpad" aria-label="Move left or right" role="group">
+        <div class="arm h"></div><div class="arm v"></div><div class="hub"></div>
+        <span class="glyph l">◀</span><span class="glyph r">▶</span><span class="glyph u">▲</span><span class="glyph d">▼</span>
+      </div>
+      <div class="ab">
+        <div class="ab-btn b-wrap"><button class="round btn-jump b" type="button" aria-label="Jump">B</button><span>JUMP</span></div>
+        <div class="ab-btn a-wrap"><button class="round btn-jump a" type="button" aria-label="Jump">A</button><span>JUMP</span></div>
+      </div>
+    </div>
 
-  
+    <div class="bottom-row">
+      <div class="pills">
+        <div class="pill-wrap"><button class="pill" id="btn-music" type="button" aria-label="Sound on or off"></button><span>SOUND</span></div>
+        <div class="pill-wrap"><button class="pill" id="btn-help" type="button" aria-label="How to play"></button><span>HELP</span></div>
+      </div>
+      <div class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <div id="overlay"></div>
+  <audio id="music" loop preload="auto"></audio>
+
+  <!-- Order matters: content, art, levels, sound, puzzle types, dialogs, then the game boots. -->
+  <script src="content.js"></script>
+  <script>
+    // Apply a few content.js settings to the page before the game starts.
+    (function () {
+      var G = window.GAME || {};
+      if (G.music) document.getElementById('music').setAttribute('src', G.music);
+      if (G.consoleLabel) document.getElementById('brand').textContent = G.consoleLabel;
+      if (G.screenLabel) document.getElementById('bezel-label').textContent = G.screenLabel;
+      if (G.consoleColor) document.documentElement.style.setProperty('--shell', G.consoleColor);
+    })();
+  </script>
+  <script src="js/sprites.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="puzzles/riddle.js"></script>
+  <script src="puzzles/whosaid.js"></script>
+  <script src="puzzles/photoorder.js"></script>
+  <script src="puzzles/decode.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
 </body>
 </html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f7a8c8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>OUR KGP MAP ♥</title>
+  <link rel="preload" href="assets/fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0e1626;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #kgp-map {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Floating Top Bar */
+    .hud-top {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+
+    .hud-card {
+      pointer-events: auto;
+      background: rgba(255, 252, 245, 0.94);
+      border: 2.5px solid #2b1b3a;
+      box-shadow: 0 6px 0 #2b1b3a, 0 12px 28px rgba(0, 0, 0, 0.22);
+      border-radius: 14px;
+      padding: 10px 14px;
+      backdrop-filter: blur(8px);
+      color: #1d1128;
+    }
+
+    body.theme-dark .hud-card {
+      background: rgba(22, 29, 46, 0.92);
+      border-color: #6b4e9b;
+      box-shadow: 0 6px 0 #090d18, 0 12px 28px rgba(0, 0, 0, 0.5);
+      color: #f3efff;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      color: #d63384;
+    }
+
+    body.theme-dark .brand-title { color: #ff85b3; }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      border: 1.5px solid #2b1b3a;
+      background: #ffffff;
+      color: #2b1b3a;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .chip-btn:hover { transform: translateY(-1px); }
+    .chip-btn.active {
+      background: #ff4f8b;
+      color: #ffffff;
+      border-color: #2b1b3a;
+    }
+    body.theme-dark .chip-btn {
+      background: #232d45;
+      color: #e4e9f7;
+      border-color: #5b4b8a;
+    }
+    body.theme-dark .chip-btn.active {
+      background: #ff4f8b;
+      color: #ffffff;
+      border-color: #ff85b3;
+    }
+
+    /* Vault & Actions */
+    .vault-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .vault-digits {
+      display: flex;
+      gap: 6px;
+    }
+    .vault-digit {
+      width: 30px;
+      height: 32px;
+      border-radius: 8px;
+      background: #2b1b3a;
+      color: #f7a8c8;
+      border: 2px solid #5b3fa0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+    }
+    .vault-digit.solved {
+      background: #ffbe0b;
+      color: #1d1128;
+      border-color: #2b1b3a;
+    }
+
+    .icon-btn {
+      border: 2px solid #2b1b3a;
+      background: #fff3b0;
+      color: #1d1128;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .icon-btn:hover { filter: brightness(0.96); }
+
+    /* Bottom Floating Quest Dock */
+    .hud-bottom {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: min(680px, calc(100vw - 96px));
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .hud-bottom {
+        width: calc(100vw - 24px);
+        bottom: 12px;
+      }
+      .maplibregl-ctrl-bottom-right { bottom: 105px !important; }
+    }
+
+    .quest-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quest-badge {
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      background: #ff4f8b;
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .quest-clue {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* Custom Pixel-Art Landmarks */
+    .kgp-pin {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transform: translateY(-8px);
+      transition: transform 0.15s ease;
+    }
+    .kgp-pin:hover {
+      transform: translateY(-11px) scale(1.08);
+      z-index: 20 !important;
+    }
+    .pin-icon {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 2.5px solid #1d1128;
+      box-shadow: 0 3px 0 #1d1128, 0 6px 12px rgba(0, 0, 0, 0.25);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+    .pin-icon svg {
+      width: 18px;
+      height: 18px;
+      shape-rendering: crispEdges;
+    }
+    .pin-label {
+      margin-top: 3px;
+      background: rgba(25, 16, 40, 0.88);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      transition: opacity 0.15s ease;
+    }
+    #kgp-map.zoomed-out .kgp-pin:not(:hover):not(.is-finale):not(.is-solved) .pin-label {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pin-badge {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 2px solid #1d1128;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pin-badge.ok { background: #2ec4b6; color: #071b18; }
+    .pin-badge.gold { background: #ffbe0b; color: #1d1128; animation: pulseGold 1.2s infinite; }
+    .pin-badge.test { background: #ff4f8b; color: #ffffff; }
+
+    .kgp-pin.is-finale .pin-icon {
+      border-color: #ffbe0b;
+      box-shadow: 0 0 0 4px rgba(255, 190, 11, 0.45), 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    /* Couple Avatar Marker (Pixel Sprites) */
+    .couple-avatar {
+      pointer-events: none;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .avatar-sprites {
+      width: 64px;
+      height: 40px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+    }
+    .av-pill {
+      display: inline-block;
+      background: #ff4f8b;
+      color: #fff;
+      border: 2px solid #1d1128;
+      box-shadow: 0 2px 0 #1d1128;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Street View Walk Controller */
+    .street-pad {
+      position: fixed;
+      left: 16px;
+      bottom: 92px;
+      z-index: 12;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px;
+    }
+    .street-pad.active { display: flex; }
+    .street-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .walk-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 8px;
+      border: 2px solid #2b1b3a;
+      background: #fff3b0;
+      color: #1d1128;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .walk-btn:active { transform: translateY(1px); background: #ffbe0b; }
+    .street-hint {
+      font-size: 9px;
+      font-weight: 700;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+    .icon-btn.active {
+      background: #ff4f8b;
+      color: #ffffff;
+    }
+
+    /* Spots Drawer */
+    .spots-drawer {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 290px;
+      height: 100%;
+      z-index: 30;
+      background: rgba(255, 252, 245, 0.97);
+      border-left: 3px solid #2b1b3a;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.25);
+      transition: right 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    body.theme-dark .spots-drawer {
+      background: rgba(20, 26, 42, 0.97);
+      color: #f3efff;
+      border-left-color: #6b4e9b;
+    }
+    .spots-drawer.open { right: 0; }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      margin-bottom: 12px;
+    }
+    .spots-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spot-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(43, 27, 58, 0.2);
+      background: rgba(255,255,255,0.65);
+      color: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.theme-dark .spot-item {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.12);
+    }
+    .spot-item:hover { background: rgba(255, 79, 139, 0.14); }
+    .spot-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    /* Ensure bday-escape RPG overlay always sits on top of MapLibre */
+    #overlay { z-index: 50; }
+  </style>
+</head>
+<body>
+  <div id="kgp-map" aria-label="Interactive IIT Kharagpur Campus Map"></div>
+
+  <div class="hud-top">
+    <div class="hud-card">
+      <div class="brand-row">
+        <span class="brand-title">OUR KGP MAP ♥</span>
+        <span class="brand-sub">TSUKI &amp; SRISHU</span>
+      </div>
+    </div>
+
+    <div class="hud-card vault-wrap">
+      <div class="vault-digits" id="hunt-digits" title="Unlocked Lockbox Code"></div>
+      <button class="icon-btn" id="btn-street" type="button">🚶 STREET</button>
+      <button class="icon-btn" id="btn-theme" type="button">🌙 NIGHT</button>
+      <button class="icon-btn" id="btn-recenter" type="button">🎯 KGP</button>
+      <button class="icon-btn" id="btn-sound" type="button">🔊</button>
+      <a class="icon-btn" href="index.html">🕹️ GAME</a>
+    </div>
+  </div>
+
+  <div class="hud-card street-pad" id="street-pad" aria-label="Street View Walk Controls">
+    <div class="street-row">
+      <button class="walk-btn" data-turn="-18" type="button" title="Look Left (Q)">↺</button>
+      <button class="walk-btn" data-move="fwd" type="button" title="Walk Forward (W / Up)">▲</button>
+      <button class="walk-btn" data-turn="18" type="button" title="Look Right (E)">↻</button>
+    </div>
+    <div class="street-row">
+      <button class="walk-btn" data-move="left" type="button" title="Strafe Left (A / Left)">◀</button>
+      <button class="walk-btn" data-move="back" type="button" title="Walk Back (S / Down)">▼</button>
+      <button class="walk-btn" data-move="right" type="button" title="Strafe Right (D / Right)">▶</button>
+    </div>
+    <div class="street-hint">WASD / Arrows · Q/E Look</div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="hud-card quest-dock">
+      <div>
+        <div class="quest-badge" id="hunt-step-badge">STOP 1 OF 4</div>
+        <div class="quest-clue" id="hunt-clue">Loading clue…</div>
+      </div>
+      <button class="icon-btn" id="btn-spots" type="button">📍 SPOTS</button>
+    </div>
+  </div>
+
+  <aside class="spots-drawer" id="spots-drawer" aria-label="IIT KGP Landmarks">
+    <div class="drawer-head">
+      <span>IIT KGP SPOTS</span>
+      <button class="icon-btn" id="btn-close-spots" type="button">✕</button>
+    </div>
+    <div class="spots-list" id="spots-list"></div>
+  </aside>
+
+  <div id="overlay"></div>
+  <audio id="music" loop preload="auto"></audio>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="content.js"></script>
+  <script src="kgp-boundary.js"></script>
+  <script src="kgp-content.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="puzzles/riddle.js"></script>
+  <script src="puzzles/whosaid.js"></script>
+  <script src="puzzles/photoorder.js"></script>
+  <script src="puzzles/decode.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/kgp-map.js"></script>
+</body>
+</html>
