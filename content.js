@@ -70,7 +70,7 @@ window.GAME = {
       digit: '1',                  // ✏️ set digit 1 of your real lockbox code
       revealText: 'One down. From borrowed pods to this. ♥',
       memories: [
-        { photo: 'assets/photos/whatsapp-image-2026-12-15-at-15-33-00-2.jpg', caption: 'Sep 16, 2023 — "Hey i forgot to give pods ill keep them with me 🙃"' },
+        { photo: 'assets/photos/whatsapp-image-2026-12-15-at-15-33-00.jpg', caption: 'Sep 16, 2023 — "Hey i forgot to give pods ill keep them with me 🙃"' },
       ],
       puzzles: [
         {
