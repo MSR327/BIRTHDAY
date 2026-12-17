@@ -497,11 +497,7 @@
         : '';
 
       el.innerHTML = `
-        <span class="pin-icon" style="background:${CAT_COLORS[lm.category] || '#ec4899'}">
-          ${ICONS[lm.icon] || ICONS.star}
-          ${badge}
-        </span>
-        <span class="pin-label">${lm.short}</span>
+        <span class="pin-label">${badge ? badge + ' ' : ''}${lm.short}</span>
       `;
 
       el.addEventListener('click', (e) => {

@@ -205,79 +205,65 @@
       line-height: 1.45;
     }
 
-    /* Custom Pixel-Art Landmarks */
+    /* Custom Clean Landmark Labels */
     .kgp-pin {
       display: flex;
-      flex-direction: column;
       align-items: center;
       background: none;
       border: none;
       padding: 0;
       cursor: pointer;
-      transform: translateY(-8px);
       transition: transform 0.15s ease;
     }
     .kgp-pin:hover {
-      transform: translateY(-11px) scale(1.08);
+      transform: scale(1.1);
       z-index: 20 !important;
     }
-    .pin-icon {
-      position: relative;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 2.5px solid #1d1128;
-      box-shadow: 0 3px 0 #1d1128, 0 6px 12px rgba(0, 0, 0, 0.25);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px;
-    }
-    .pin-icon svg {
-      width: 18px;
-      height: 18px;
-      shape-rendering: crispEdges;
-    }
     .pin-label {
-      margin-top: 3px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       background: rgba(25, 16, 40, 0.88);
       color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
-      transition: opacity 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    #kgp-map.zoomed-out .kgp-pin:not(:hover):not(.is-finale):not(.is-solved) .pin-label {
-      opacity: 0;
-      pointer-events: none;
+    .kgp-pin:hover .pin-label {
+      background: #ff4f8b;
+      border-color: #ffffff;
+    }
+    .kgp-pin.is-solved .pin-label {
+      background: #1d4e4f;
+      border-color: #2ec4b6;
+    }
+    .kgp-pin.is-finale .pin-label {
+      background: #ffbe0b;
+      color: #1d1128;
+      border-color: #1d1128;
+      box-shadow: 0 0 0 3px rgba(255, 190, 11, 0.45), 0 4px 12px rgba(0,0,0,0.35);
+      animation: pulseGold 1.2s infinite;
     }
 
     .pin-badge {
-      position: absolute;
-      top: -7px;
-      right: -7px;
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      border: 2px solid #1d1128;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 8px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7px;
     }
     .pin-badge.ok { background: #2ec4b6; color: #071b18; }
-    .pin-badge.gold { background: #ffbe0b; color: #1d1128; animation: pulseGold 1.2s infinite; }
+    .pin-badge.gold { background: #1d1128; color: #ffbe0b; }
     .pin-badge.test { background: #ff4f8b; color: #ffffff; }
-
-    .kgp-pin.is-finale .pin-icon {
-      border-color: #ffbe0b;
-      box-shadow: 0 0 0 4px rgba(255, 190, 11, 0.45), 0 4px 12px rgba(0,0,0,0.35);
-    }
 
     @keyframes pulseGold {
       0%, 100% { transform: scale(1); }
