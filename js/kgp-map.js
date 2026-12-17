@@ -383,8 +383,8 @@
   const avatarEl = document.createElement('div');
   avatarEl.className = 'couple-avatar';
   const spriteCanvas = document.createElement('canvas');
-  spriteCanvas.width = 32;
-  spriteCanvas.height = 20;
+  spriteCanvas.width = 64;
+  spriteCanvas.height = 40;
   spriteCanvas.className = 'avatar-sprites';
   const sctx = spriteCanvas.getContext('2d');
   sctx.imageSmoothingEnabled = false;
@@ -403,34 +403,55 @@
   const chars = window.Sprites ? window.Sprites.buildCharacters() : null;
   let walkAnimId = null;
   let walkFrame = 0;
+  let idleBeat = 0;
 
-  function drawGlasses(xOff, eyeY) {
-    // Crisp clear/silver-framed glasses matching both of your photos
-    sctx.fillStyle = 'rgba(235, 245, 255, 0.85)';
-    sctx.fillRect(xOff + 2, eyeY - 1, 3, 1);
-    sctx.fillRect(xOff + 6, eyeY - 1, 3, 1);
-    sctx.fillRect(xOff + 5, eyeY, 2, 1);
-    sctx.fillRect(xOff + 2, eyeY + 1, 3, 1);
-    sctx.fillRect(xOff + 6, eyeY + 1, 3, 1);
+  function drawCuteGlasses(xOff, eyeY) {
+    // Thin 1px-rim glasses on 2x canvas so cute eyes & rosy cheeks stay clearly visible
+    sctx.fillStyle = 'rgba(43, 27, 58, 0.55)';
+    // Left lens rim (at 2x: eye is at x+6..7, y..y+1)
+    sctx.fillRect(xOff + 4, eyeY - 1, 6, 1);
+    sctx.fillRect(xOff + 4, eyeY + 3, 6, 1);
+    sctx.fillRect(xOff + 3, eyeY, 1, 3);
+    sctx.fillRect(xOff + 10, eyeY, 1, 3);
+    // Bridge
+    sctx.fillRect(xOff + 11, eyeY + 1, 2, 1);
+    // Right lens rim
+    sctx.fillRect(xOff + 14, eyeY - 1, 6, 1);
+    sctx.fillRect(xOff + 14, eyeY + 3, 6, 1);
+    sctx.fillRect(xOff + 13, eyeY, 1, 3);
+    sctx.fillRect(xOff + 20, eyeY, 1, 3);
+    // Tiny lens glint
+    sctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    sctx.fillRect(xOff + 5, eyeY, 1, 1);
+    sctx.fillRect(xOff + 15, eyeY, 1, 1);
   }
 
   function renderCoupleSprite(walking) {
-    sctx.clearRect(0, 0, 32, 20);
+    sctx.clearRect(0, 0, 64, 40);
     if (!chars) return;
     const herPose = walking ? (walkFrame % 2 === 0 ? chars.her.run1 : chars.her.run2) : chars.her.stand;
-    const bob = walking && walkFrame % 2 === 1 ? -1 : 0;
-    sctx.drawImage(herPose, 1, 3 + bob);
-    sctx.drawImage(chars.him, 18, 3);
-    drawGlasses(1, 7 + bob);
-    drawGlasses(18, 6);
-    // Tiny floating pixel heart between Tsuki & Srishu
+    const bob = walking && walkFrame % 2 === 1 ? -2 : 0;
+    // Draw 12x16 sprites at 2x (24x32)
+    sctx.drawImage(herPose, 2, 6 + bob, 24, 32);
+    sctx.drawImage(chars.him, 36, 6, 24, 32);
+    // Cute thin-rimmed glasses aligned over eyes
+    drawCuteGlasses(2, 14 + bob);
+    drawCuteGlasses(36, 12);
+    // Cute bouncing pixel heart between Tsuki & Srishu
+    const hb = walking ? 0 : (idleBeat % 2 === 0 ? 0 : -1);
     sctx.fillStyle = '#ff4f8b';
-    sctx.fillRect(14, 2, 1, 1);
-    sctx.fillRect(16, 2, 1, 1);
-    sctx.fillRect(14, 3, 3, 1);
-    sctx.fillRect(15, 4, 1, 1);
+    sctx.fillRect(29, 4 + hb, 2, 2);
+    sctx.fillRect(33, 4 + hb, 2, 2);
+    sctx.fillRect(29, 6 + hb, 6, 2);
+    sctx.fillRect(31, 8 + hb, 2, 2);
   }
   renderCoupleSprite(false);
+  setInterval(() => {
+    if (!walkAnimId) {
+      idleBeat++;
+      renderCoupleSprite(false);
+    }
+  }, 550);
 
   function walkAvatarTo(targetPos, durationMs) {
     if (walkAnimId) cancelAnimationFrame(walkAnimId);
