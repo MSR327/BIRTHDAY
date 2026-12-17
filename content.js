@@ -162,11 +162,10 @@ window.GAME = {
   // After level 4 she walks to your character, who "says" the letter.
   finale: {
     levelName: '♥ ONE LAST THING ♥',
-    heading: 'Happy birthday, Tsuki 🎂',
+    heading: 'Happy birthday, Chikku 🎂',
     letter: [   // one string = one text box. Keep each short (2–3 sentences).
-      'Happy Birthday, Tsuki! 🎂♥',
-      'From borrowing my pods at Library and getting a broken 127.0.0.1 link in 2023, to Illu "Padukone acting", Meghalaya taxi fights, Google sneak-ins, Coorg, and surviving placements side-by-side…',
-      'Even after a crazy placement marathon and sprinting for your flight, I\'m so glad we get to celebrate another December together. Wishing you the happiest year ahead ♥',
+      'Happy Bday, Chikku! 🎂♥',
+      'Even after a crazy placement marathon and sprinting for your flight, happiest bday buddi — wishing you a very good next year ahead ♥',
     ],
     signoff: 'Yours, Srishu ♥',
     boxInstruction: 'Now go open the box. The code is:',
