@@ -490,33 +490,14 @@
     markers.forEach((m) => m.marker.remove());
     markers.clear();
 
-    const total = CFG.hunt.length;
-    const activeTargetId = state.step < total ? CFG.hunt[state.step].landmarkId : null;
-    const finaleReady = state.step >= total;
-
     for (const lm of CFG.landmarks) {
       const el = document.createElement('button');
       el.type = 'button';
       el.className = `kgp-pin cat-${lm.category}`;
       el.setAttribute('aria-label', lm.name);
+      if (lm.photo) el.classList.add('has-photo');
 
-      const solvedIdx = CFG.hunt.findIndex((h) => h.landmarkId === lm.id);
-      const isSolved = solvedIdx !== -1 && solvedIdx < state.step;
-      const isFinale = finaleReady && lm.id === CFG.finale.landmarkId;
-      const isTargetTest = qs.has('test') && lm.id === activeTargetId;
-
-      if (isSolved) el.classList.add('is-solved');
-      if (isFinale) el.classList.add('is-finale');
-      if (isTargetTest) el.classList.add('is-test-target');
-
-      const badge = isSolved
-        ? '<span class="pin-badge ok">✓</span>'
-        : isFinale
-        ? '<span class="pin-badge gold">X</span>'
-        : isTargetTest
-        ? '<span class="pin-badge test">!</span>'
-        : '';
-
+      const badge = lm.photo ? '<span class="pin-badge gold">📸</span>' : '';
       el.innerHTML = `
         <span class="pin-label">${badge ? badge + ' ' : ''}${lm.short}</span>
       `;
@@ -543,31 +524,10 @@
   map.on('zoom', applyFilter);
 
   /* ---------- HUD & Drawer ---------- */
-  const clueEl = document.getElementById('hunt-clue');
-  const stepBadgeEl = document.getElementById('hunt-step-badge');
-  const digitsEl = document.getElementById('hunt-digits');
   const drawerEl = document.getElementById('spots-drawer');
   const spotsListEl = document.getElementById('spots-list');
 
-  function updateHud() {
-    const total = CFG.hunt.length;
-    if (state.step < total) {
-      stepBadgeEl.textContent = `STOP ${state.step + 1} OF ${total}`;
-      clueEl.textContent = CFG.hunt[state.step].clue;
-    } else {
-      stepBadgeEl.textContent = 'TREASURE UNLOCKED ♥';
-      clueEl.textContent = CFG.finale.clue;
-    }
-
-    digitsEl.innerHTML = '';
-    for (let i = 0; i < total; i++) {
-      const box = document.createElement('span');
-      const solved = i < state.step;
-      box.className = 'vault-digit' + (solved ? ' solved' : '');
-      box.textContent = solved ? CFG.hunt[i].digit : '?';
-      digitsEl.appendChild(box);
-    }
-  }
+  function updateHud() {}
 
   function renderSpotsDrawer() {
     spotsListEl.innerHTML = '';
@@ -585,11 +545,7 @@
     }
   }
 
-  /* ---------- Landmark Tap & Treasure Hunt Logic ---------- */
-  function unlockedDigitsArray() {
-    return CFG.hunt.map((h, i) => (i < state.step ? h.digit : null));
-  }
-
+  /* ---------- Landmark Tap (Virtual Campus Explorer + Future Photos) ---------- */
   function handleTap(lm) {
     if (!lm || UI.isOpen()) return;
     walkAvatarTo([lm.lon, lm.lat], 700);
@@ -601,65 +557,22 @@
     });
     if (Sfx && Sfx.step) Sfx.step();
 
-    const total = CFG.hunt.length;
-
-    // 1. Finale
-    if (state.step >= total && lm.id === CFG.finale.landmarkId) {
-      const digits = CFG.hunt.map((h) => h.digit);
-      UI.finale(CFG.finale, digits);
-      return;
-    }
-
-    // 2. Active Hunt Target
-    if (state.step < total && lm.id === CFG.hunt[state.step].landmarkId) {
-      const stepIdx = state.step;
-      const stepCfg = CFG.hunt[stepIdx];
-      if (Sfx && Sfx.block) Sfx.block();
-      UI.message([stepCfg.memoryCaption], () => {
-        let wasSolved = false;
-        UI.puzzle(stepCfg.puzzle, {
-          label: `🔑 ${lm.name}`,
-          onSolved() {
-            wasSolved = true;
-            state.step = stepIdx + 1;
-            save();
-            updateHud();
-            createMarkers();
-          },
-          onClose() {
-            if (!wasSolved) return;
-            UI.digit({
-              digit: stepCfg.digit,
-              index: stepIdx,
-              digits: unlockedDigitsArray(),
-              text: state.step < total
-                ? 'Next clue is ready on your map!'
-                : 'All 4 digits unlocked! Tap the golden X on Scholars\' Avenue ♥',
-              last: state.step >= total,
-              onNext() {},
-            });
-          },
-        });
-      }, { title: `📍 ${lm.name}` });
-      return;
-    }
-
-    // 3. Banter / Bonus Quiz Exploration
     const lines = lm.banter && lm.banter.length ? lm.banter : [`You visited ${lm.name}!`];
-    if (lm.quiz) {
-      const line = lines[Math.floor(Math.random() * lines.length)];
-      UI.message([line], () => {
-        UI.puzzle(lm.quiz, {
-          label: `💬 ${lm.name}`,
-          onSolved() {},
-          onClose() {},
-        });
-      }, { title: `📍 ${lm.name}` });
+    const line = lines[Math.floor(Math.random() * lines.length)];
+
+    if (lm.photo) {
+      UI.memory({ photo: lm.photo, caption: line }, null);
       return;
     }
-    const line = lines[Math.floor(Math.random() * lines.length)];
     UI.message([line], null, { title: `📍 ${lm.name}` });
   }
+
+  document.getElementById('btn-bday').addEventListener('click', () => {
+    if (UI.isOpen()) return;
+    const f = CFG.finale;
+    const pages = [f.heading].concat(f.letter || [], f.signoff ? [f.signoff] : []);
+    UI.message(pages, null, { speaker: 'SRISHU' });
+  });
 
   /* ---------- Controls Wiring ---------- */
 
