@@ -76,17 +76,17 @@ window.GAME = {
       puzzles: [
         {
           type: 'riddle',
-          prompt: 'In Sep 2023 at Central Library, what did you accidentally take home ("Hey i forgot to give ... ill keep them with me 🙃")?',
+          prompt: 'What was the very first thing of mine you ever borrowed (and kept: "Hey i forgot to give ... ill keep them with me 🙃")?',
           answers: ['pods', 'airpods', 'airpod', 'earpods', 'earbuds', 'earphones'],
           hints: ['Wireless earphones…', '4 letters, starts with P!'],
           successText: 'Still the cutest excuse to keep talking back in 2023 🙃♥',
         },
         {
           type: 'riddle',
-          prompt: 'In Dec 2023, what broken local link did I accidentally send you for your very first birthday website?',
-          answers: ['localhost', '127.0.0.1', '127.0.0.1:5500', 'local host', 'live server', 'vs code'],
-          hints: ['It only opened on MY laptop…', '127.0.0.1 / starts with L!'],
-          successText: 'No localhost this year 😂♥',
+          prompt: 'What were we making in our very first WhatsApp messages?',
+          answers: ['presentation', 'ppt', 'slides', 'postures', 'postures.pptx', 'gestures', 'canva', 'project'],
+          hints: ['Think college submission + Canva links…', 'A presentation (postures.pptx) 👀'],
+          successText: 'Yes 😂 "References and grp number add chesi submit cheseyyi"',
         },
       ],
     },
@@ -103,36 +103,60 @@ window.GAME = {
       ],
       puzzles: [
         {
-          type: 'photoorder',
-          prompt: 'Tap our photos in the order they happened 📸',
-          photos: [   // ✏️ replace with your chosen photos (oldest first)
-            'assets/photos/sample-1.svg',
-            'assets/photos/sample-2.svg',
-            'assets/photos/sample-3.svg',
-            'assets/photos/sample-4.svg',
-          ],
-          hints: ['Start with the oldest one!', '✏️ (Sample photos are numbered: 1 → 4)'],
-          successText: 'Look how far we\'ve come 🥹',
+          type: 'riddle',
+          prompt: 'When did our WhatsApp chat officially start? (DD/MM)',
+          placeholder: 'DD/MM',
+          answers: ['29/08', '2908', '29 august', 'august 29', '29th august', '29 aug', 'aug 29'],
+          hints: ['Late August 2023…', 'Right before that presentation — 29/__'],
+          successText: 'Aug 29, 2023. Best group project I ever got stuck on 😉',
         },
         {
           type: 'riddle',
-          prompt: 'In which month of 2024 did I first say "Love you hny" to you (and a year later you asked "Malli propose cheyochu ga")?',
+          prompt: 'Which month did our "Love you hny" era officially begin?',
           answers: ['march', 'april', 'march 2024', 'april 2024', 'mar', 'apr'],
-          hints: ['Right after Holi / Spring 2024…', 'Starts with M!'],
-          successText: 'March 2024 — and yes, I\'d propose all over again ♥',
+          hints: ['Spring 2024 — right around Holi / end-sems…', 'Starts with M!'],
+          successText: 'March 2024 — and we never looked back ♥',
         },
       ],
     },
 
     /* ───────────────────────────── LEVEL 3 ───────────────────────────── */
     {
-      title: 'Trips & Chaos',
+      title: 'Campus & Vibe',
       theme: 'beach',
       digit: '0',                  // ✏️ set digit 3 of your real lockbox code
       revealText: 'One more level. The best one.',
       memories: [
         // ✏️ swap in your chosen photo when ready
-        { photo: 'assets/photos/sample-3.svg', caption: 'Oct 2025 — Puja break sleeper coaches, taxi specs fights, and 3 books in Adithya\'s bag.' },
+        { photo: 'assets/photos/sample-3.svg', caption: '200+ "Lib lo unnava" texts & 150+ biryani cravings.' },
+      ],
+      puzzles: [
+        {
+          type: 'riddle',
+          prompt: 'Which campus spot did we mention 200+ times (way more than Nalanda or Tikka)?',
+          answers: ['lib', 'library', 'the library', 'central library'],
+          hints: ['Our default place to meet up or study 📚', '3 letters: l _ _'],
+          successText: '"Lib lo unnava srishu" — iconic.',
+        },
+        {
+          type: 'riddle',
+          prompt: 'Which comfort food did we bond over and mention 150+ times in our chat?',
+          answers: ['biryani', 'chicken biryani', 'dum biryani', 'biriyani'],
+          hints: ['Our forever comfort food…', 'Starts with B 🍛'],
+          successText: 'Biryani supremacy, always.',
+        },
+      ],
+    },
+
+    /* ───────────────────────────── LEVEL 4 ───────────────────────────── */
+    {
+      title: 'Trips & Us',
+      theme: 'night',
+      digit: '3',                  // ✏️ set digit 4 of your real lockbox code
+      revealText: 'That\'s all four. One last thing…',
+      memories: [
+        // ✏️ swap in your chosen photo when ready
+        { photo: 'assets/photos/sample-4.svg', caption: 'From Meghalaya sleeper coaches to Summer 2026 in Bangalore & Coorg ♥' },
       ],
       puzzles: [
         {
@@ -144,38 +168,10 @@ window.GAME = {
         },
         {
           type: 'riddle',
-          prompt: 'What nickname did you start calling me right before my 20th birthday when I buzzed my hair?',
-          answers: ['gundu', 'gundu baby', 'gundu ra'],
-          hints: ['"Na bday roju ___ tho untava 🫢"', '5 letters, starts with G!'],
-          successText: 'Gundu + Tsuki forever 😂♥',
-        },
-      ],
-    },
-
-    /* ───────────────────────────── LEVEL 4 ───────────────────────────── */
-    {
-      title: '2025 → 2026',
-      theme: 'night',
-      digit: '3',                  // ✏️ set digit 4 of your real lockbox code
-      revealText: 'That\'s all four. One last thing…',
-      memories: [
-        // ✏️ swap in your chosen photo when ready
-        { photo: 'assets/photos/sample-4.svg', caption: 'Summer 2026 — Google campus sneak-ins, Benne Masala Dosa, Wonderla, and Coorg ♥' },
-      ],
-      puzzles: [
-        {
-          type: 'riddle',
-          prompt: 'At 12:34 AM on New Year\'s Day (Jan 1, 2025), after "Can I maybe get ur number🫣😳", what fruit did you say I looked like?',
-          answers: ['pineapple', 'pine apple'],
-          hints: ['Tropical, spiky hair energy 🍍…', 'Starts with P!'],
-          successText: '"U look like my pineapple" — peak New Year\'s romance 🍍😂♥',
-        },
-        {
-          type: 'riddle',
           prompt: 'Which 2-day hill-station trip did we take together from Bangalore in July 2026?',
           answers: ['coorg', 'kodagu', 'madikeri'],
           hints: ['Coffee estates & misty hills in Karnataka…', '5 letters, starts with C!'],
-          successText: 'Coorg 2026 — look how far we\'ve come since 127.0.0.1 ♥',
+          successText: 'Coorg 2026 — look how far we\'ve come since 2023 ♥',
         },
       ],
     },
