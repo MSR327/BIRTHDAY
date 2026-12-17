@@ -13,7 +13,7 @@
 <body>
   <div class="console">
     <div class="bezel">
-      <div class="bezel-top"><span class="led"></span><span id="bezel-label">PLAYER 1 ♥</span></div>
+      <div class="bezel-top"><span class="led"></span><span id="bezel-label">PLAYER 1 ♥</span><a class="bezel-map-btn" id="btn-kgp-map" href="map.html" hidden>🗺️ KGP MAP</a></div>
       <div class="screen-wrap" id="screen-wrap"><canvas id="game" aria-label="Game screen"></canvas></div>
     </div>
 
@@ -52,6 +52,21 @@
       if (G.consoleLabel) document.getElementById('brand').textContent = G.consoleLabel;
       if (G.screenLabel) document.getElementById('bezel-label').textContent = G.screenLabel;
       if (G.consoleColor) document.documentElement.style.setProperty('--shell', G.consoleColor);
+      var mapBtn = document.getElementById('btn-kgp-map');
+      if (mapBtn) {
+        var isTest = /[?&]test\b/.test(location.search);
+        var unlockMs = G.unlockAt ? new Date(G.unlockAt).getTime() : 0;
+        function syncMapBtn() {
+          if (isTest || !unlockMs || Date.now() >= unlockMs) {
+            mapBtn.hidden = false;
+            return true;
+          }
+          return false;
+        }
+        if (!syncMapBtn()) {
+          var iv = setInterval(function () { if (syncMapBtn()) clearInterval(iv); }, 1000);
+        }
+      }
     })();
   </script>
   <script src="js/sprites.js"></script>
