@@ -46,10 +46,10 @@ window.GAME = {
   her: { hair: '#1a1618', skin: '#d8a47f', top: '#f7a8c8', bottom: '#2b2d42', shoes: '#1b1b24' },
   him: { hair: '#181517', skin: '#c9936b', top: '#2b2d42', bottom: '#1f2430', shoes: '#14141a' },
 
-  music: 'assets/music.mp3',       // your song (put the file in assets/). null = no music
+  music: null,                     // retro sound effects only
 
   // Lock the game until a moment, using HER phone's clock. null = no countdown.
-  unlockAt: null,                  // e.g. '2026-12-18T00:00:00' for her birthday midnight
+  unlockAt: '2026-12-18T00:00:00', // unlocks at midnight on Dec 18
   countdown: { heading: 'NOT YET… 🤫', text: 'Your birthday surprise unlocks at midnight.' },
 
   intro: {
@@ -70,8 +70,7 @@ window.GAME = {
       digit: '1',                  // ✏️ set digit 1 of your real lockbox code
       revealText: 'One down. From borrowed pods to this. ♥',
       memories: [
-        // ✏️ swap in your chosen photo when ready
-        { photo: 'assets/photos/sample-1.svg', caption: 'Sep 16, 2023 — "Hey i forgot to give pods ill keep them with me 🙃"' },
+        { photo: 'assets/photos/whatsapp-image-2026-12-15-at-15-33-00-1.jpg', caption: 'Sep 16, 2023 — "Hey i forgot to give pods ill keep them with me 🙃"' },
       ],
       puzzles: [
         {
@@ -98,8 +97,7 @@ window.GAME = {
       digit: '7',                  // ✏️ set digit 2 of your real lockbox code
       revealText: 'Two down, two to go.',
       memories: [
-        // ✏️ swap in your chosen photo when ready
-        { photo: 'assets/photos/sample-2.svg', caption: 'Valentine\'s 2024: "Lib lo unnava" → "ledhu hny lbs lo unna" ♥' },
+        { photo: 'assets/photos/whatsapp-image-2026-12-15-at-15-32-59-1.jpg', caption: 'Valentine\'s 2024: "Lib lo unnava" → "ledhu hny lbs lo unna" ♥' },
       ],
       puzzles: [
         {
@@ -127,8 +125,7 @@ window.GAME = {
       digit: '0',                  // ✏️ set digit 3 of your real lockbox code
       revealText: 'One more level. The best one.',
       memories: [
-        // ✏️ swap in your chosen photo when ready
-        { photo: 'assets/photos/sample-3.svg', caption: '200+ "Lib lo unnava" texts & endless study sessions.' },
+        { photo: 'assets/photos/whatsapp-image-2026-12-15-at-15-33-00-3.jpg', caption: '200+ "Lib lo unnava" texts & endless study sessions.' },
       ],
       puzzles: [
         {
@@ -148,8 +145,7 @@ window.GAME = {
       digit: '3',                  // ✏️ set digit 4 of your real lockbox code
       revealText: 'That\'s all four. One last thing…',
       memories: [
-        // ✏️ swap in your chosen photo when ready
-        { photo: 'assets/photos/sample-4.svg', caption: 'Late-night talks, biryani runs, and 85,000+ messages together ♥' },
+        { photo: 'assets/photos/whatsapp-image-2026-12-15-at-15-32-59.jpg', caption: 'Late-night talks, biryani runs, and 85,000+ messages together ♥' },
       ],
       puzzles: [
         {
