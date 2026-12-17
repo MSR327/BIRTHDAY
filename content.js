@@ -122,13 +122,13 @@ window.GAME = {
 
     /* ───────────────────────────── LEVEL 3 ───────────────────────────── */
     {
-      title: 'Campus & Vibe',
+      title: 'Campus & Hangouts',
       theme: 'beach',
       digit: '0',                  // ✏️ set digit 3 of your real lockbox code
       revealText: 'One more level. The best one.',
       memories: [
         // ✏️ swap in your chosen photo when ready
-        { photo: 'assets/photos/sample-3.svg', caption: '200+ "Lib lo unnava" texts & 150+ biryani cravings.' },
+        { photo: 'assets/photos/sample-3.svg', caption: '200+ "Lib lo unnava" texts & endless study sessions.' },
       ],
       puzzles: [
         {
@@ -138,40 +138,26 @@ window.GAME = {
           hints: ['Our default place to meet up or study 📚', '3 letters: l _ _'],
           successText: '"Lib lo unnava srishu" — iconic.',
         },
+      ],
+    },
+
+    /* ───────────────────────────── LEVEL 4 ───────────────────────────── */
+    {
+      title: 'Our vibe',
+      theme: 'night',
+      digit: '3',                  // ✏️ set digit 4 of your real lockbox code
+      revealText: 'That\'s all four. One last thing…',
+      memories: [
+        // ✏️ swap in your chosen photo when ready
+        { photo: 'assets/photos/sample-4.svg', caption: 'Late-night talks, biryani runs, and 85,000+ messages together ♥' },
+      ],
+      puzzles: [
         {
           type: 'riddle',
           prompt: 'Which comfort food did we bond over and mention 150+ times in our chat?',
           answers: ['biryani', 'chicken biryani', 'dum biryani', 'biriyani'],
           hints: ['Our forever comfort food…', 'Starts with B 🍛'],
           successText: 'Biryani supremacy, always.',
-        },
-      ],
-    },
-
-    /* ───────────────────────────── LEVEL 4 ───────────────────────────── */
-    {
-      title: 'Trips & Us',
-      theme: 'night',
-      digit: '3',                  // ✏️ set digit 4 of your real lockbox code
-      revealText: 'That\'s all four. One last thing…',
-      memories: [
-        // ✏️ swap in your chosen photo when ready
-        { photo: 'assets/photos/sample-4.svg', caption: 'From Meghalaya sleeper coaches to Summer 2026 in Bangalore & Coorg ♥' },
-      ],
-      puzzles: [
-        {
-          type: 'riddle',
-          prompt: 'Where did we go together on our Oct 2025 Puja break trip (with the iconic taxi specs fight)?',
-          answers: ['meghalaya', 'shillong', 'guwahati', 'shillong meghalaya', 'meghalaya shillong'],
-          hints: ['Northeast hills — "Scotland of the East"…', 'Starts with M (or S)!'],
-          successText: 'Meghalaya & Shillong — still our best chaos trip ♥',
-        },
-        {
-          type: 'riddle',
-          prompt: 'Which 2-day hill-station trip did we take together from Bangalore in July 2026?',
-          answers: ['coorg', 'kodagu', 'madikeri'],
-          hints: ['Coffee estates & misty hills in Karnataka…', '5 letters, starts with C!'],
-          successText: 'Coorg 2026 — look how far we\'ve come since 2023 ♥',
         },
       ],
     },
