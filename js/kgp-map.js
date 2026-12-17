@@ -72,6 +72,12 @@
       version: 8,
       name: dark ? 'KGP Pixel Night' : 'KGP Pixel Day',
       glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+      light: {
+        anchor: 'viewport',
+        color: dark ? '#b8c7ff' : '#fff5dc',
+        intensity: dark ? 0.35 : 0.48,
+        position: [1.3, 210, 35],
+      },
       sources: {
         openmaptiles: {
           type: 'vector',
@@ -230,6 +236,28 @@
           },
         },
         {
+          id: 'buildings-shadow',
+          type: 'fill',
+          source: 'openmaptiles',
+          'source-layer': 'building',
+          minzoom: 13.5,
+          paint: {
+            'fill-color': dark ? 'rgba(0,0,0,0.45)' : 'rgba(43,27,58,0.16)',
+            'fill-translate': [3, 3],
+          },
+        },
+        {
+          id: 'buildings-outline',
+          type: 'line',
+          source: 'openmaptiles',
+          'source-layer': 'building',
+          minzoom: 14,
+          paint: {
+            'line-color': dark ? '#11182b' : '#4a3556',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.7, 18, 1.8],
+          },
+        },
+        {
           id: 'buildings-3d',
           type: 'fill-extrusion',
           source: 'openmaptiles',
@@ -258,7 +286,20 @@
             'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
             'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
             'fill-extrusion-vertical-gradient': true,
-            'fill-extrusion-opacity': 0.92,
+            'fill-extrusion-opacity': 0.94,
+          },
+        },
+        {
+          id: 'buildings-roof',
+          type: 'fill-extrusion',
+          source: 'openmaptiles',
+          'source-layer': 'building',
+          minzoom: 15,
+          paint: {
+            'fill-extrusion-color': dark ? '#7e6bc4' : '#fff6e8',
+            'fill-extrusion-base': ['max', 0, ['-', ['coalesce', ['get', 'render_height'], 8], 0.6]],
+            'fill-extrusion-height': ['+', ['coalesce', ['get', 'render_height'], 8], 0.4],
+            'fill-extrusion-opacity': 0.72,
           },
         },
         {
